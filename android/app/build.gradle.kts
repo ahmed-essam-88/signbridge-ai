@@ -47,3 +47,11 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// tflite_flutter pulls tensorflow-lite + -api + -gpu which all declare the same
+// namespace (org.tensorflow.lite); AGP 9 rejects that. Keep the full runtime,
+// drop the API-only and GPU artifacts (GPU delegate is not used).
+configurations.all {
+    exclude(group = "org.tensorflow", module = "tensorflow-lite-api")
+    exclude(group = "org.tensorflow", module = "tensorflow-lite-gpu")
+}
