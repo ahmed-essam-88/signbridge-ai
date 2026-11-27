@@ -48,10 +48,13 @@ flutter {
     source = "../.."
 }
 
-// tflite_flutter pulls tensorflow-lite + -api + -gpu which all declare the same
-// namespace (org.tensorflow.lite); AGP 9 rejects that. Keep the full runtime,
-// drop the API-only and GPU artifacts (GPU delegate is not used).
+// tflite_flutter 0.11.0 pins TFLite 2.11.0, where tensorflow-lite, -api and
+// -gpu all declare the same AAR namespace (org.tensorflow.lite); AGP 9 rejects
+// that. TFLite 2.16.1 gives each artifact a distinct namespace, so force it.
 configurations.all {
-    exclude(group = "org.tensorflow", module = "tensorflow-lite-api")
-    exclude(group = "org.tensorflow", module = "tensorflow-lite-gpu")
+    resolutionStrategy {
+        force("org.tensorflow:tensorflow-lite:2.16.1")
+        force("org.tensorflow:tensorflow-lite-api:2.16.1")
+        force("org.tensorflow:tensorflow-lite-gpu:2.16.1")
+    }
 }
