@@ -22,3 +22,16 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+// tflite_flutter 0.11.0 hardcodes compileSdkVersion 31, but current androidx
+// artifacts require compiling against 34+. Raise it for that plugin only.
+subprojects {
+    afterEvaluate {
+        if (name == "tflite_flutter") {
+            val ext = extensions.findByName("android") ?: return@afterEvaluate
+            ext.javaClass.methods
+                .firstOrNull { it.name == "setCompileSdkVersion" && it.parameterCount == 1 }
+                ?.invoke(ext, 34)
+        }
+    }
+}

@@ -31,6 +31,11 @@ android {
 
     buildTypes {
         release {
+            // Minification off: the tflite artifacts reference gpu-api classes
+            // that are only needed for the (unused) GPU delegate, and R8 fails
+            // on them. Keeps release builds working without keep-rule juggling.
+            isMinifyEnabled = false
+            isShrinkResources = false
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
