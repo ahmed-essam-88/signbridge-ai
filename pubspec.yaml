@@ -1,0 +1,29 @@
+name: signbridge_ai
+description: "SignBridge AI - Arabic sign language recognition and learning, on-device."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.11.2
+  hand_landmarker: ^3.1.0
+  tflite_flutter: ^0.11.0
+  flutter_tts: ^4.2.3
+  shared_preferences: ^2.5.3
+  fl_chart: ^0.69.2
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/models/
+    - assets/data/

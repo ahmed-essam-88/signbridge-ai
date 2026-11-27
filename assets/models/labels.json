@@ -1,0 +1,157 @@
+[
+ {
+  "key": "Ain",
+  "arabic": "ع",
+  "index": 0
+ },
+ {
+  "key": "Al",
+  "arabic": "ال",
+  "index": 1
+ },
+ {
+  "key": "Alef",
+  "arabic": "أ",
+  "index": 2
+ },
+ {
+  "key": "Beh",
+  "arabic": "ب",
+  "index": 3
+ },
+ {
+  "key": "Dad",
+  "arabic": "ض",
+  "index": 4
+ },
+ {
+  "key": "Dal",
+  "arabic": "د",
+  "index": 5
+ },
+ {
+  "key": "Feh",
+  "arabic": "ف",
+  "index": 6
+ },
+ {
+  "key": "Ghain",
+  "arabic": "غ",
+  "index": 7
+ },
+ {
+  "key": "Hah",
+  "arabic": "ح",
+  "index": 8
+ },
+ {
+  "key": "Heh",
+  "arabic": "ه",
+  "index": 9
+ },
+ {
+  "key": "Jeem",
+  "arabic": "ج",
+  "index": 10
+ },
+ {
+  "key": "Kaf",
+  "arabic": "ك",
+  "index": 11
+ },
+ {
+  "key": "Khah",
+  "arabic": "خ",
+  "index": 12
+ },
+ {
+  "key": "Laa",
+  "arabic": "لا",
+  "index": 13
+ },
+ {
+  "key": "Lam",
+  "arabic": "ل",
+  "index": 14
+ },
+ {
+  "key": "Meem",
+  "arabic": "م",
+  "index": 15
+ },
+ {
+  "key": "Noon",
+  "arabic": "ن",
+  "index": 16
+ },
+ {
+  "key": "Qaf",
+  "arabic": "ق",
+  "index": 17
+ },
+ {
+  "key": "Reh",
+  "arabic": "ر",
+  "index": 18
+ },
+ {
+  "key": "Sad",
+  "arabic": "ص",
+  "index": 19
+ },
+ {
+  "key": "Seen",
+  "arabic": "س",
+  "index": 20
+ },
+ {
+  "key": "Sheen",
+  "arabic": "ش",
+  "index": 21
+ },
+ {
+  "key": "Tah",
+  "arabic": "ط",
+  "index": 22
+ },
+ {
+  "key": "Teh",
+  "arabic": "ت",
+  "index": 23
+ },
+ {
+  "key": "Teh_Marbuta",
+  "arabic": "ة",
+  "index": 24
+ },
+ {
+  "key": "Theh",
+  "arabic": "ث",
+  "index": 25
+ },
+ {
+  "key": "Waw",
+  "arabic": "و",
+  "index": 26
+ },
+ {
+  "key": "Yeh",
+  "arabic": "ي",
+  "index": 27
+ },
+ {
+  "key": "Zah",
+  "arabic": "ظ",
+  "index": 28
+ },
+ {
+  "key": "Zain",
+  "arabic": "ز",
+  "index": 29
+ },
+ {
+  "key": "thal",
+  "arabic": "ذ",
+  "index": 30
+ }
+]
