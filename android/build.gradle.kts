@@ -30,7 +30,10 @@ subprojects {
         fun Project.raiseCompileSdk() {
             val ext = extensions.findByName("android") ?: return
             ext.javaClass.methods
-                .firstOrNull { it.name == "setCompileSdkVersion" && it.parameterCount == 1 }
+                .firstOrNull {
+                    it.name == "setCompileSdkVersion" && it.parameterCount == 1 &&
+                        it.parameterTypes[0].let { t -> t == Int::class.javaPrimitiveType || t == java.lang.Integer::class.java }
+                }
                 ?.invoke(ext, 34)
         }
         // The template's evaluationDependsOn(":app") can leave this project
