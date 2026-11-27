@@ -4,8 +4,6 @@ import 'l10n.dart';
 import 'services/settings.dart';
 import 'screens/splash.dart';
 import 'screens/onboarding.dart';
-import 'screens/home.dart';
-import 'screens/settings_screen.dart';
 
 final settings = Settings();
 

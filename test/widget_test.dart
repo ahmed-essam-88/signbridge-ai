@@ -1,30 +1,29 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
-import 'package:signbridge_ai/main.dart';
+import 'package:signbridge_ai/data/content.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('content: 31 signs with unique keys and assets', () {
+    expect(signInfos.length, 31);
+    final keys = signInfos.map((s) => s.key).toSet();
+    expect(keys.length, 31);
+    for (final s in signInfos) {
+      expect(s.arabic.isNotEmpty, true);
+      expect(s.asset.startsWith('assets/signs/'), true);
+    }
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('content: lessons reference existing signs', () {
+    for (final ls in lessons) {
+      for (final k in ls.signKeys) {
+        expect(signByKey(k), isNotNull, reason: k);
+      }
+    }
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('query: arabic letter, english name, and miss return', () {
+    expect(signForQuery('أ')?.key, 'Alef');
+    expect(signForQuery('meem')?.key, 'Meem');
+    expect(signForQuery('xyz'), isNull);
+    expect(signForQuery(''), isNull);
   });
 }

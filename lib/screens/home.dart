@@ -128,9 +128,11 @@ class HomeTab extends StatelessWidget {
   }
 
   Widget _bigAction(BuildContext context, IconData icon, String label, VoidCallback onTap) {
-    return Material(
-      borderRadius: BorderRadius.circular(18),
-      gradient: const LinearGradient(colors: [Color(0xFF1E6FE8), Color(0xFF2FA8E0)]),
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        gradient: const LinearGradient(colors: [Color(0xFF1E6FE8), Color(0xFF2FA8E0)]),
+      ),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: onTap,
