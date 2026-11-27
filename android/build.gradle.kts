@@ -26,12 +26,15 @@ tasks.register<Delete>("clean") {
 // tflite_flutter 0.11.0 hardcodes compileSdkVersion 31, but current androidx
 // artifacts require compiling against 34+. Raise it for that plugin only.
 subprojects {
-    afterEvaluate {
-        if (name == "tflite_flutter") {
-            val ext = extensions.findByName("android") ?: return@afterEvaluate
+    if (name == "tflite_flutter") {
+        fun Project.raiseCompileSdk() {
+            val ext = extensions.findByName("android") ?: return
             ext.javaClass.methods
                 .firstOrNull { it.name == "setCompileSdkVersion" && it.parameterCount == 1 }
                 ?.invoke(ext, 34)
         }
+        // The template's evaluationDependsOn(":app") can leave this project
+        // already evaluated; registering afterEvaluate then throws.
+        if (state.executed) raiseCompileSdk() else afterEvaluate { raiseCompileSdk() }
     }
 }
