@@ -3,7 +3,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n.dart';
 import 'services/settings.dart';
 import 'screens/splash.dart';
-import 'screens/onboarding.dart';
 
 final settings = Settings();
 
