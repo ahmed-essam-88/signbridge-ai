@@ -10,6 +10,7 @@ class SignDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L10n.of(context);
+    return AnimatedBuilder(animation: settings, builder: (context, _) {
     final learned = settings.learnedSigns.contains(sign.key);
     final saved = settings.savedSigns.contains(sign.key);
     return Scaffold(
@@ -58,6 +59,7 @@ class SignDetailScreen extends StatelessWidget {
         ],
       ),
     );
+    });
   }
 
   Widget _section(String title, String body) => Padding(
