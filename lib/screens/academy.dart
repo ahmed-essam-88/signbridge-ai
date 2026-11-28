@@ -40,7 +40,7 @@ class AcademyScreen extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.pin, color: Colors.orange),
               title: Text(l.t('numbers'), style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l.t('signNotFound'),
+              subtitle: Text(l.isAr ? 'غير متاح: المجموعة الحالية للحروف فقط' : 'Not available: the current dataset covers letters only',
                   style: const TextStyle(color: Colors.white54, fontSize: 12)),
               enabled: false,
             ),
