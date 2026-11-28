@@ -88,3 +88,73 @@ SignInfo? signForQuery(String q) {
   }
   return null;
 }
+
+/// One typed word spelled letter by letter. [signs] holds one entry per
+/// spelled unit; null means "no sign in the supported alphabet" (digit,
+/// punctuation, foreign letter).
+class SpelledWord {
+  SpelledWord(this.word, this.units);
+  final String word;
+  final List<({String char, SignInfo? sign})> units;
+  int get missing => units.where((u) => u.sign == null).length;
+}
+
+const _letterKey = <String, String>{
+  'ا': 'Alef', 'أ': 'Alef', 'إ': 'Alef', 'آ': 'Alef', 'ء': 'Alef', 'ٱ': 'Alef',
+  'ب': 'Beh', 'ت': 'Teh', 'ث': 'Theh', 'ج': 'Jeem', 'ح': 'Hah', 'خ': 'Khah',
+  'د': 'Dal', 'ذ': 'thal', 'ر': 'Reh', 'ز': 'Zain', 'س': 'Seen', 'ش': 'Sheen',
+  'ص': 'Sad', 'ض': 'Dad', 'ط': 'Tah', 'ظ': 'Zah', 'ع': 'Ain', 'غ': 'Ghain',
+  'ف': 'Feh', 'ق': 'Qaf', 'ك': 'Kaf', 'ل': 'Lam', 'م': 'Meem', 'ن': 'Noon',
+  'ه': 'Heh', 'و': 'Waw', 'ؤ': 'Waw', 'ي': 'Yeh', 'ى': 'Yeh', 'ئ': 'Yeh',
+  'ة': 'Teh_Marbuta',
+};
+
+const _latinKey = <String, String>{
+  'a': 'Alef', 'b': 'Beh', 't': 'Teh', 'j': 'Jeem', 'h': 'Heh', 'd': 'Dal',
+  'r': 'Reh', 'z': 'Zain', 's': 'Seen', 'f': 'Feh', 'q': 'Qaf', 'k': 'Kaf',
+  'l': 'Lam', 'm': 'Meem', 'n': 'Noon', 'w': 'Waw', 'y': 'Yeh',
+};
+
+/// Spell any typed Arabic text (a word or a whole sentence) with the
+/// alphabet signs. Rule based, not AI: each letter maps to its sign;
+/// a word-initial "ال" uses the Al sign and "لا" uses the Laa sign.
+/// Diacritics and tatweel are ignored. A few Latin letters with an obvious
+/// Arabic counterpart are accepted; other characters are reported as missing.
+List<SpelledWord> spellText(String text) {
+  final clean = text.replaceAll(RegExp('[\u064B-\u065F\u0670\u0640]'), '');
+  final words = clean.split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
+  final out = <SpelledWord>[];
+  for (final w in words) {
+    // A whole word that is an English sign name ("meem") maps to that sign.
+    final named = signForQuery(w);
+    if (named != null && !_letterKey.containsKey(w)) {
+      out.add(SpelledWord(w, [(char: named.arabic, sign: named)]));
+      continue;
+    }
+    final chars = w.split('');
+    final units = <({String char, SignInfo? sign})>[];
+    var i = 0;
+    while (i < chars.length) {
+      final c = chars[i];
+      if (i == 0 && chars.length > 2 && c == 'ا' && chars[1] == 'ل') {
+        units.add((char: 'ال', sign: signByKey('Al')));
+        i += 2;
+        continue;
+      }
+      if (c == 'ل' && i + 1 < chars.length && (chars[i + 1] == 'ا' || chars[i + 1] == 'أ' || chars[i + 1] == 'إ' || chars[i + 1] == 'آ')) {
+        units.add((char: 'لا', sign: signByKey('Laa')));
+        i += 2;
+        continue;
+      }
+      final key = _letterKey[c] ?? _latinKey[c.toLowerCase()];
+      if (key != null) {
+        units.add((char: c, sign: signByKey(key)));
+      } else if (RegExp(r'[\p{L}\p{N}]', unicode: true).hasMatch(c)) {
+        units.add((char: c, sign: null));
+      }
+      i++;
+    }
+    if (units.isNotEmpty) out.add(SpelledWord(w, units));
+  }
+  return out;
+}
