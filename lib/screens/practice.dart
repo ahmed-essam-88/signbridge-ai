@@ -22,6 +22,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
   late SignInfo _target;
   Prediction? _current;
   bool? _lastResult;
+  String? _camError;
 
   @override
   void initState() {
@@ -36,18 +37,25 @@ class _PracticeScreenState extends State<PracticeScreen> {
   }
 
   Future<void> _startCamera() async {
-    final cams = await availableCameras();
-    final cam = cams.firstWhere((c) => c.lensDirection == CameraLensDirection.front,
-        orElse: () => cams.first);
-    _controller = CameraController(cam, ResolutionPreset.medium, enableAudio: false);
-    _plugin = HandLandmarkerPlugin.create(numHands: 1, minHandDetectionConfidence: 0.5);
-    await _controller!.initialize();
-    await _controller!.startImageStream((img) {
-      try {
-        _plugin?.processFrame(img, _controller!.description.sensorOrientation);
-      } catch (_) {}
-    });
-    if (mounted) setState(() => _cameraOn = true);
+    try {
+      setState(() => _camError = null);
+      final cams = await availableCameras();
+      if (cams.isEmpty) throw 'No camera found';
+      final cam = cams.firstWhere((c) => c.lensDirection == CameraLensDirection.front,
+          orElse: () => cams.first);
+      _controller = CameraController(cam, ResolutionPreset.medium, enableAudio: false);
+      _plugin = HandLandmarkerPlugin.create(numHands: 1, minHandDetectionConfidence: 0.5);
+      await _controller!.initialize();
+      await _controller!.startImageStream((img) {
+        try {
+          _plugin?.processFrame(img, _controller!.description.sensorOrientation);
+        } catch (_) {}
+      });
+      if (mounted) setState(() => _cameraOn = true);
+    } catch (e) {
+      await _stopCamera();
+      if (mounted) setState(() => _camError = e.toString());
+    }
   }
 
   Future<void> _stopCamera() async {
@@ -60,7 +68,14 @@ class _PracticeScreenState extends State<PracticeScreen> {
   }
 
   void _onHands(List<Hand> hands) {
-    if (!mounted || hands.isEmpty) return;
+    if (!mounted) return;
+    if (hands.isEmpty) {
+      if (_current != null) {
+        setState(() => _current = null);
+        _classifier.resetSmoothing();
+      }
+      return;
+    }
     final lms =
         hands.first.landmarks.map((lm) => <double>[lm.x, lm.y, lm.z]).toList();
     final pred = _classifier.predict(lms);
@@ -157,7 +172,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                           child: Center(
                             child: Text(
                               _current == null
-                                  ? l.t('unrecognized')
+                                  ? l.t('lowConfidence')
                                   : '${_current!.label.arabic} ${(_current!.confidence * 100).toStringAsFixed(0)}%',
                               style: const TextStyle(fontSize: 20, color: Colors.white,
                                   backgroundColor: Colors.black54),
@@ -166,11 +181,20 @@ class _PracticeScreenState extends State<PracticeScreen> {
                         ),
                       ])
                     : Center(
-                        child: ElevatedButton.icon(
-                          onPressed: _startCamera,
-                          icon: const Icon(Icons.videocam),
-                          label: Text(l.t('cameraOn')),
-                        ),
+                        child: Column(mainAxisSize: MainAxisSize.min, children: [
+                          if (_camError != null)
+                            Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: Text('${l.t('cameraStatus')}: $_camError',
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(color: Colors.orange)),
+                            ),
+                          ElevatedButton.icon(
+                            onPressed: _startCamera,
+                            icon: const Icon(Icons.videocam),
+                            label: Text(l.t('cameraOn')),
+                          ),
+                        ]),
                       ),
               ),
               if (_cameraOn)
