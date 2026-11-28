@@ -11,6 +11,7 @@ class VocabularyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L10n.of(context);
+    return AnimatedBuilder(animation: settings, builder: (context, _) {
     final list = savedOnly
         ? signInfos.where((s) => settings.savedSigns.contains(s.key)).toList()
         : signInfos;
@@ -42,5 +43,6 @@ class VocabularyScreen extends StatelessWidget {
               },
             ),
     );
+    });
   }
 }
