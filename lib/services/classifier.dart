@@ -50,7 +50,9 @@ class SignClassifier {
       _maxOutside = (pr['maxOutside'] as num).toInt();
     } catch (_) {}
     // The v2 model ships as base64 text (assets/models/arsl_v2.b64).
-    final bytes = base64Decode((await rootBundle.loadString('assets/models/arsl_v2.b64')).replaceAll(RegExp(r'\s'), ''));
+    final b64 = (await rootBundle.loadString('assets/models/arsl_v2_a.b64')) +
+        (await rootBundle.loadString('assets/models/arsl_v2_b.b64'));
+    final bytes = base64Decode(b64.replaceAll(RegExp(r'\s'), ''));
     _interp = Interpreter.fromBuffer(bytes);
   }
 
