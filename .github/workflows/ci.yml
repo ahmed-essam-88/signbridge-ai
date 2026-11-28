@@ -9,7 +9,7 @@ on:
       release_apk:
         description: 'Build release APK and attach to GitHub Releases (final build only)'
         type: boolean
-        default: false
+        default: true
 
 jobs:
   analyze-test:
