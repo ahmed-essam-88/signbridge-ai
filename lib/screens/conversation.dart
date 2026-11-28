@@ -3,6 +3,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import '../l10n.dart';
 import '../main.dart';
 import 'live_translate.dart';
+import 'text_to_sign.dart';
 
 class ConversationScreen extends StatefulWidget {
   const ConversationScreen({super.key});
@@ -50,7 +51,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 alignment: m.hearing
                     ? AlignmentDirectional.centerEnd
                     : AlignmentDirectional.centerStart,
-                child: Container(
+                child: GestureDetector(
+                 onTap: () => Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => TextToSignScreen(initial: m.text))),
+                 child: Container(
                   margin: const EdgeInsets.only(bottom: 10),
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
@@ -59,6 +63,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                   ),
                   child: Text(m.text,
                       style: const TextStyle(fontSize: 21, color: Colors.white)),
+                ),
                 ),
               );
             },
