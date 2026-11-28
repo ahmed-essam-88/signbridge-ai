@@ -23,6 +23,8 @@ class AboutScreen extends StatelessWidget {
         const SizedBox(height: 6),
         _t(l.t('privacyBody')),
         const SizedBox(height: 16),
+        _t('Developer · المطوّر: احمد عصام محمد توفيق حسن'),
+        const SizedBox(height: 8),
         _t('SignBridge AI v1.0.0 · AASL dataset (CC BY-SA 4.0) · MediaPipe (Apache 2.0) · TensorFlow Lite (Apache 2.0)'),
       ]),
     );
