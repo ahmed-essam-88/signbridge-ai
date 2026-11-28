@@ -49,7 +49,9 @@ class SignClassifier {
       _hi = (pr['hi'] as List).map((e) => (e as num).toDouble()).toList();
       _maxOutside = (pr['maxOutside'] as num).toInt();
     } catch (_) {}
-    _interp = await Interpreter.fromAsset('assets/models/arsl_classifier.tflite');
+    // The v2 model ships as base64 text (assets/models/arsl_v2.b64).
+    final bytes = base64Decode((await rootBundle.loadString('assets/models/arsl_v2.b64')).replaceAll(RegExp(r'\s'), ''));
+    _interp = Interpreter.fromBuffer(bytes);
   }
 
   /// landmarks: 21 points, each [x, y, z] as produced by MediaPipe hand landmarker.
