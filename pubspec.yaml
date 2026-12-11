@@ -1,7 +1,7 @@
 name: signbridge_ai
 description: "SignBridge AI - Arabic sign language recognition and learning, on-device."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+43
 
 environment:
   sdk: ^3.14.0
